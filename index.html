@@ -231,7 +231,8 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 <div class="log" id="log"></div>
 <div class="askrow"><input id="q" placeholder="Type your question in English, हिन्दी or ਪੰਜਾਬੀ" autocomplete="off"><button class="btn pri" id="send">Ask</button></div>
 <div class="sug" id="sug"></div>
-<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="alBtn" style="padding:7px 12px;font-size:13px">Language: English</button><label style="font-size:13px;color:var(--mute)"><input type="checkbox" id="speakAns" checked> Speak the answers aloud</label></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="alBtn" style="padding:7px 12px;font-size:13px">Language: English</button><label style="font-size:13px;color:var(--mute)"><input type="checkbox" id="speakAns" checked> Speak the answers aloud</label>
+<div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="testVoice" style="padding:6px 12px;font-size:13px">&#128266; Test voice</button><span id="vstat" style="font-size:12.5px;color:var(--mute)"></span></div></div>
 </div>
 </div></section>
 
@@ -252,7 +253,7 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 </div></section>
 </main>
 
-<footer>&copy; <span id="yr"></span> Anil Sharma &middot; B.Com., CAIIB &middot; Former General Manager, Central Bank of India</footer>
+<footer>v1.5 &middot; &copy; <span id="yr"></span> Anil Sharma &middot; B.Com., CAIIB &middot; Former General Manager, Central Bank of India</footer>
 
 <div class="dock"><a class="w" id="dkW" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a><a class="c" data-tel href="#" aria-label="Call">&#128222;</a><a class="m" href="mailto:anilrajhor@gmail.com" aria-label="Email">&#9993;</a><a class="c" style="background:var(--teal)" href="#ask" aria-label="Ask Anil">?</a></div>
 <button class="fstop" id="fstop">&#9632; Stop voice</button>
@@ -324,10 +325,12 @@ for(var i=0;i<p.length;i++){for(var j=0;j<vs.length;j++){if(vs[j].lang.replace("
 function hardCancel(){if(!synth)return;try{synth.resume()}catch(e){}try{synth.cancel()}catch(e){}setTimeout(function(){try{synth.cancel()}catch(e){}},80);setTimeout(function(){try{synth.cancel()}catch(e){}},300)}
 function ui(on){tb.innerHTML=on?"&#9632; Stop":IDLE;port.classList.toggle("talking",on)}
 function stop(){gen++;speaking=false;hardCancel();ui(false);box.classList.remove("on")}
-function speakLine(txt,l,cb,my){var u=new SpeechSynthesisUtterance(txt);u.lang=LC[l];var v=pickVoice(l);if(v)u.voice=v;u.rate=.95;
-var fin=false;function go(){if(fin)return;fin=true;cb()}u.onend=go;u.onerror=go;
-var guard=setTimeout(go,Math.max(2500,txt.length*140));u.onend=function(){clearTimeout(guard);go()};u.onerror=u.onend;
-try{synth.speak(u)}catch(e){go()}}
+function speakLine(txt,l,cb,my){var u=new SpeechSynthesisUtterance(txt);u.lang=LC[l];var v=pickVoice(l);if(v)u.voice=v;u.rate=.95;u.volume=1;
+var fin=false;function go(){if(fin)return;fin=true;cb()}
+var guard=setTimeout(go,Math.max(3000,txt.length*150));
+u.onend=function(){clearTimeout(guard);go()};
+u.onerror=function(e){clearTimeout(guard);var er=e&&e.error?e.error:"unknown";if(er!=="canceled"&&er!=="interrupted")toast("Voice problem ("+er+"). Check volume and silent mode.");go()};
+try{synth.speak(u)}catch(e){toast("Voice is not available in this browser");go()}}
 function say(lines,l){if(!synth){toast("Voice is not supported in this browser");return}
 gen++;var my=gen;hardCancel();speaking=true;ui(true);box.classList.add("on");var i=0;
 if(l!=="en"&&!pickVoice(l))toast("If you hear nothing, your device may not have a "+(l==="hi"?"Hindi":"Punjabi")+" voice. Read the captions.");
@@ -378,15 +381,23 @@ var h=log.querySelector(".hello");if(h)h.textContent=HELLO[lang]}
 function add(c,t,cls){var d=document.createElement("div");d.className="msg "+c+(cls?" "+cls:"");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 function detect(t){if(/[਀-੿]/.test(t))return"pa";if(/[ऀ-ॿ]/.test(t))return"hi";return lang}
 function unlock(){if(!synth)return;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u)}catch(e){}}
-function speakAns(a,l){if(!synth||!document.getElementById("speakAns").checked)return;gen++;var my=gen;try{synth.resume();synth.cancel()}catch(e){}
-speaking=true;ui(true);setTimeout(function(){if(my!==gen)return;speakLine(a,l,function(){if(my===gen){speaking=false;ui(false)}},my)},120)}
-function ask(t){t=(t||qi.value).trim();if(!t)return;qi.value="";unlock();add("me",t);var l=detect(t);if(l!==lang)setLang(l);
+function speakAns(a,l){if(!synth||!document.getElementById("speakAns").checked)return;gen++;var my=gen;
+function run(){speaking=true;ui(true);speakLine(a,l,function(){if(my===gen){speaking=false;ui(false)}},my)}
+if(synth.speaking||synth.pending){try{synth.resume();synth.cancel()}catch(e){}setTimeout(function(){if(my===gen)run()},150)}else{run()}}
+function ask(t){t=(t||qi.value).trim();if(!t)return;qi.value="";add("me",t);var l=detect(t);if(l!==lang)setLang(l);
 var s=t.toLowerCase(),best=null,sc=0;KB.forEach(function(e){var n=0;e.k.forEach(function(w){if(s.indexOf(w.toLowerCase())>-1)n+=w.length>3?2:1});if(n>sc){sc=n;best=e}});
 if(best){var a=best.a[l].replace(/\{PH\}/g,"+"+PHONE.slice(0,2)+" "+PHONE.slice(2,7)+" "+PHONE.slice(7));add("bot",a);speakAns(a,l)}
 else{add("bot",NOANS[l]);speakAns(NOANS[l],l);var w=document.createElement("a");w.className="btn wa";w.style.cssText="align-self:flex-start;font-size:13px;padding:8px 12px";w.target="_blank";w.rel="noopener";w.textContent="Send this question on WhatsApp";
 w.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hello Mr. Sharma, a question from your website: "+t);log.appendChild(w);log.scrollTop=log.scrollHeight}}
 document.getElementById("send").onclick=function(){ask()};qi.addEventListener("keydown",function(e){if(e.key==="Enter")ask()});
 log.innerHTML="";add("bot",HELLO.en,"hello");setLang("en");
+function vstat(){var e=document.getElementById("vstat");if(!synth){e.textContent="Voice is not supported in this browser.";return}
+var n=(synth.getVoices()||[]).length,h=pickVoice("hi"),p=pickVoice("pa"),en=pickVoice("en");
+e.textContent=n?("Voices found: English "+(en?"yes":"no")+", Hindi "+(h?"yes":"no")+", Punjabi "+(p?"yes":"no")):"Checking device voices..."}
+if(synth){vstat();synth.onvoiceschanged=vstat;setTimeout(vstat,1500)}
+document.getElementById("testVoice").onclick=function(){if(!synth){toast("Voice is not supported in this browser");return}
+var l=lang,m={en:"Namaste. This is Anil Sharma. Voice is working.",hi:"नमस्ते। मैं अनिल शर्मा हूँ। आवाज़ ठीक चल रही है।",pa:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਮੈਂ ਅਨਿਲ ਸ਼ਰਮਾ ਹਾਂ। ਆਵਾਜ਼ ਠੀਕ ਚੱਲ ਰਹੀ ਹੈ।"};
+gen++;var my=gen;if(synth.speaking||synth.pending){try{synth.cancel()}catch(e){}setTimeout(function(){speakLine(m[l],l,function(){},my)},150)}else{speakLine(m[l],l,function(){},my)}};
 
 
 /* install as app (PWA) */
