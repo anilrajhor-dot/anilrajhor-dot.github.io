@@ -8,6 +8,13 @@
 <meta property="og:title" content="Anil Sharma | Financial Inclusion, MSME &amp; Rural Finance">
 <meta property="og:description" content="40+ years in banking. Consultant, trainer and builder of practical MSME and SHG tools.">
 <meta name="theme-color" content="#0b1b33">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anil Sharma">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#0b1b33;--bg2:#10264a;--ink:#eef3fb;--mute:#a9b8d0;--gold:#f4b73f;--teal:#35d0c0;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -132,6 +139,7 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 <a class="btn wa" id="waTop" href="#" target="_blank" rel="noopener">WhatsApp me</a>
 <a class="btn" href="#ask">Ask Anil</a>
 <button class="btn" id="cvBtn">&#11015; Download CV</button>
+<button class="btn" id="installBtn">&#128241; Add to Home Screen</button>
 <a class="btn" style="background:#0a66c2;border:0;color:#fff" href="https://www.linkedin.com/in/anil-sharma-rajhor1962" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 <div class="talkbox" id="talkbox"><span class="wave"><i></i><i></i><i></i><i></i></span><span id="cap"></span></div>
@@ -235,6 +243,7 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 <a class="btn pri" data-tel href="#">Call me</a>
 <a class="btn" href="mailto:anilrajhor@gmail.com?subject=Enquiry%20for%20Anil%20Sharma">Email</a>
 <a class="btn" style="background:#0a66c2;border:0;color:#fff" href="https://www.linkedin.com/in/anil-sharma-rajhor1962" target="_blank" rel="noopener">LinkedIn</a>
+<button class="btn" id="installBtn2">&#128241; Add to Home Screen</button>
 <button class="btn" id="cvBtn2">&#11015; Download my CV</button>
 <button class="btn" id="vcf">Save my contact</button>
 <button class="btn" id="share">Share this page</button>
@@ -375,6 +384,18 @@ else{add("bot",NOANS[l]);var a=document.createElement("a");a.className="btn wa";
 a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hello Mr. Sharma, a question from your website: "+t);log.appendChild(a);log.scrollTop=log.scrollHeight}},300)}
 document.getElementById("send").onclick=function(){ask()};qi.addEventListener("keydown",function(e){if(e.key==="Enter")ask()});
 log.innerHTML="";add("bot",HELLO.en,"hello");setLang("en");
+
+
+/* install as app (PWA) */
+var dip=null,isiOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js").catch(function(){})}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e});
+addEventListener("appinstalled",function(){toast("Installed. Look for it on your home screen.");dip=null});
+function install(){if(standalone){toast("Already installed on this device");return}
+if(dip){dip.prompt();dip.userChoice.finally(function(){dip=null});return}
+if(isiOS){alert("To add to Home Screen on iPhone/iPad:\n1. Open this page in Safari\n2. Tap the Share button\n3. Choose Add to Home Screen")}
+else{alert("To add to Home Screen:\nOpen your browser menu (the three dots) and choose Add to Home screen or Install app.")}}
+["installBtn","installBtn2"].forEach(function(i){var e=document.getElementById(i);if(e){if(standalone)e.style.display="none";e.onclick=install}});
 
 /* connect actions */
 document.getElementById("vcf").onclick=function(){
