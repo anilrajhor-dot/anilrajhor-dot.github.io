@@ -231,7 +231,7 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 <div class="log" id="log"></div>
 <div class="askrow"><input id="q" placeholder="Type your question in English, हिन्दी or ਪੰਜਾਬੀ" autocomplete="off"><button class="btn pri" id="send">Ask</button></div>
 <div class="sug" id="sug"></div>
-<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="alBtn" style="padding:7px 12px;font-size:13px">Language: English</button><label style="font-size:13px;color:var(--mute)"><input type="checkbox" id="speakAns"> Read answers aloud</label></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn" id="alBtn" style="padding:7px 12px;font-size:13px">Language: English</button><label style="font-size:13px;color:var(--mute)"><input type="checkbox" id="speakAns" checked> Speak the answers aloud</label></div>
 </div>
 </div></section>
 
@@ -377,11 +377,14 @@ function buildSug(){sg.innerHTML="";SUG[lang].forEach(function(s){var b=document
 var h=log.querySelector(".hello");if(h)h.textContent=HELLO[lang]}
 function add(c,t,cls){var d=document.createElement("div");d.className="msg "+c+(cls?" "+cls:"");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 function detect(t){if(/[਀-੿]/.test(t))return"pa";if(/[ऀ-ॿ]/.test(t))return"hi";return lang}
-function ask(t){t=(t||qi.value).trim();if(!t)return;qi.value="";add("me",t);var l=detect(t);if(l!==lang)setLang(l);
+function unlock(){if(!synth)return;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u)}catch(e){}}
+function speakAns(a,l){if(!synth||!document.getElementById("speakAns").checked)return;gen++;var my=gen;try{synth.resume();synth.cancel()}catch(e){}
+speaking=true;ui(true);setTimeout(function(){if(my!==gen)return;speakLine(a,l,function(){if(my===gen){speaking=false;ui(false)}},my)},120)}
+function ask(t){t=(t||qi.value).trim();if(!t)return;qi.value="";unlock();add("me",t);var l=detect(t);if(l!==lang)setLang(l);
 var s=t.toLowerCase(),best=null,sc=0;KB.forEach(function(e){var n=0;e.k.forEach(function(w){if(s.indexOf(w.toLowerCase())>-1)n+=w.length>3?2:1});if(n>sc){sc=n;best=e}});
-setTimeout(function(){if(best){var a=best.a[l];a=a.replace(/\{PH\}/g,"+"+PHONE.slice(0,2)+" "+PHONE.slice(2,7)+" "+PHONE.slice(7));add("bot",a);if(document.getElementById("speakAns").checked&&synth){gen++;hardCancel();var my=gen;setTimeout(function(){if(my===gen){speaking=true;ui(true);speakLine(a,l,function(){if(my===gen){speaking=false;ui(false)}},my)}},350)}}
-else{add("bot",NOANS[l]);var a=document.createElement("a");a.className="btn wa";a.style.cssText="align-self:flex-start;font-size:13px;padding:8px 12px";a.target="_blank";a.rel="noopener";a.textContent="Send this question on WhatsApp";
-a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hello Mr. Sharma, a question from your website: "+t);log.appendChild(a);log.scrollTop=log.scrollHeight}},300)}
+if(best){var a=best.a[l].replace(/\{PH\}/g,"+"+PHONE.slice(0,2)+" "+PHONE.slice(2,7)+" "+PHONE.slice(7));add("bot",a);speakAns(a,l)}
+else{add("bot",NOANS[l]);speakAns(NOANS[l],l);var w=document.createElement("a");w.className="btn wa";w.style.cssText="align-self:flex-start;font-size:13px;padding:8px 12px";w.target="_blank";w.rel="noopener";w.textContent="Send this question on WhatsApp";
+w.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hello Mr. Sharma, a question from your website: "+t);log.appendChild(w);log.scrollTop=log.scrollHeight}}
 document.getElementById("send").onclick=function(){ask()};qi.addEventListener("keydown",function(e){if(e.key==="Enter")ask()});
 log.innerHTML="";add("bot",HELLO.en,"hello");setLang("en");
 
