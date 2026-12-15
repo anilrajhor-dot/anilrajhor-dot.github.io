@@ -118,10 +118,85 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 .toast.on{transform:translateX(-50%)}
 @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .lead{margin-left:auto;margin-right:auto}.btns{justify-content:center}.portrait{order:-1}.chip.c1{right:-2%}.chip.c2{left:-2%}nav{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== v2 visual upgrade ===== */
+html{scroll-padding-top:64px}
+body{background:radial-gradient(1200px 700px at 12% -10%,#1b3a73 0%,transparent 60%),radial-gradient(900px 600px at 100% 20%,#0f4a5a 0%,transparent 55%),#07142a}
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite}
+.aurora i:nth-child(1){width:46vmax;height:46vmax;background:#f4b73f;left:-14vmax;top:8vh;opacity:.16}
+.aurora i:nth-child(2){width:42vmax;height:42vmax;background:#35d0c0;right:-12vmax;top:34vh;animation-delay:-7s;opacity:.18}
+.aurora i:nth-child(3){width:38vmax;height:38vmax;background:#7b6cff;left:22vw;bottom:-18vmax;animation-delay:-13s;opacity:.2}
+@keyframes drift{50%{transform:translate(6vmax,-5vmax) scale(1.15)}}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f4b73f,#35d0c0,#7b6cff);z-index:60}
+#glow{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(244,183,63,.13),transparent 65%);pointer-events:none;z-index:1;opacity:0;transition:opacity .3s}
+nav{left:50%;right:auto;transform:translateX(-50%);top:10px;padding:6px 8px;border-radius:99px;background:rgba(10,24,48,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 40px #0006;max-width:96vw}
+nav a.act{background:linear-gradient(135deg,var(--gold),#ffd77a);color:#1a2236}
+h1{background:linear-gradient(100deg,#fff 0%,#ffe2a1 25%,#f4b73f 45%,#35d0c0 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 8s linear infinite;text-shadow:none;filter:drop-shadow(0 6px 24px #f4b73f33)}
+h1 small{-webkit-text-fill-color:var(--gold);color:var(--gold);background:none;font-family:system-ui,sans-serif;font-weight:700;border:1px solid #f4b73f66;border-radius:99px;padding:3px 10px;vertical-align:middle;letter-spacing:.06em}
+@keyframes shine{to{background-position:-250% 0}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:#35d0c014;border:1px solid #35d0c040}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 #35d0c0aa;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px #35d0c000}100%{box-shadow:0 0 0 0 #35d0c000}}
+.btn{position:relative;overflow:hidden;box-shadow:0 8px 24px #0004}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:skewX(-20deg);transition:.6s}
+.btn:hover::after{left:140%}
+.btn.pri{background:linear-gradient(135deg,#f4b73f,#ffdf94 50%,#f4b73f);background-size:200% 100%;animation:sheen 4s ease-in-out infinite;box-shadow:0 10px 30px #f4b73f44}
+@keyframes sheen{50%{background-position:100% 0}}
+.btn.wa{box-shadow:0 10px 30px #1fa85555}
+.portrait::before{content:"";position:absolute;inset:-24px;border-radius:50%;background:conic-gradient(from 0deg,#f4b73f,#35d0c0,#7b6cff,#f4b73f);filter:blur(34px);opacity:.45;animation:spin 14s linear infinite}
+.ring{border:0!important;background:conic-gradient(from 0deg,#f4b73f,#35d0c0,#7b6cff,#f4b73f);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));opacity:1!important}
+.ring.r2{opacity:.55!important}
+.portrait img{border:6px solid #0b1b33;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff22}
+.chip{background:rgba(10,24,48,.78);backdrop-filter:blur(8px);box-shadow:0 8px 24px #0006;border-color:#ffffff30}
+.marq{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);background:#ffffff08;padding:14px 0;font-family:system-ui,sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite}
+.marq span{white-space:nowrap}.marq span::before{content:"\2726";color:var(--gold);margin-right:46px}
+@keyframes mq{to{transform:translateX(-50%)}}
+h2{background:linear-gradient(90deg,#fff,#ffe2a1);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block}
+h2::after{width:90px;height:4px;background:linear-gradient(90deg,var(--gold),var(--teal),transparent);-webkit-text-fill-color:initial}
+.connect h2::after{margin-left:auto;margin-right:auto}
+.card,.stat,.step,.book,.ask{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 44px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.card,.stat,.step{position:relative;overflow:hidden;will-change:transform}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal),#7b6cff);opacity:.9}
+.card::after,.stat::after,.step::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(244,183,63,.2),transparent 62%);opacity:0;transition:opacity .3s}
+.card:hover::after,.stat:hover::after,.step:hover::after{opacity:1}
+.card{transition:transform .25s ease,border-color .3s,box-shadow .3s}
+.card:hover{border-color:#f4b73f88;box-shadow:0 22px 60px rgba(0,0,0,.4),0 0 40px #f4b73f22}
+.ic{display:inline-flex;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px;background:linear-gradient(135deg,#f4b73f33,#35d0c033);border:1px solid #ffffff22}
+.stat b{background:linear-gradient(135deg,#ffe2a1,#f4b73f 50%,#35d0c0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-size:50px}
+.step::before{box-shadow:0 0 0 0 #f4b73f88;animation:ping2 2.6s infinite;background:var(--gold);border-color:#0b1b33}
+@keyframes ping2{70%{box-shadow:0 0 0 12px #f4b73f00}100%{box-shadow:0 0 0 0 #f4b73f00}}
+.jprog{stroke:url(#jg);filter:drop-shadow(0 0 6px #f4b73f)}
+.jpath{stroke:#ffffff1f}
+.chips span{background:linear-gradient(145deg,#ffffff14,#ffffff06);backdrop-filter:blur(8px);border-color:#ffffff22}
+.chips span:hover{background:linear-gradient(135deg,var(--gold),#ffdf94);box-shadow:0 10px 26px #f4b73f44}
+.cover{background:linear-gradient(160deg,#ffe2a1,#f4b73f 55%,#b8691a);box-shadow:10px 14px 34px #0009,inset -6px 0 12px #0003;font-size:15px}
+.dock a{box-shadow:0 10px 30px #0008,0 0 0 1px #ffffff22}
+.connect .wrap{padding:44px 20px;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff04);border:1px solid #ffffff22;backdrop-filter:blur(14px);box-shadow:0 30px 80px #0006;position:relative;overflow:hidden}
+.connect .wrap::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#f4b73f22,transparent 30%,#35d0c022,transparent 60%);animation:spin 20s linear infinite;pointer-events:none}
+.connect .wrap>*{position:relative}
+section{padding:88px 0}
+::selection{background:#f4b73f;color:#111}
+@media(max-width:780px){nav{top:6px}.ic{width:40px;height:40px}.stat b{font-size:42px}.connect .wrap{padding:30px 14px}}
+@media(prefers-reduced-motion:reduce){.aurora i,.marq div,h1,.btn.pri{animation:none!important}}
+
+h1 small{display:block;width:fit-content;margin:12px 0 0 2px;font-size:.3em;white-space:nowrap}
+@media(max-width:780px){
+nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;width:96vw;left:2vw;transform:none;border-radius:99px}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;flex:0 0 auto}
+.hero .wrap h1 small{margin-left:auto;margin-right:auto}
+.dock{flex-direction:row;right:50%;transform:translateX(50%);bottom:10px;background:rgba(10,24,48,.78);padding:6px 8px;border-radius:99px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);gap:8px}
+.dock a{width:42px;height:42px;font-size:18px;animation:none;box-shadow:none}
+.toast{bottom:84px}
+}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="net" aria-hidden="true"></canvas>
+<div id="prog"></div><div id="glow"></div>
 
 <nav>
 <a href="#top">Home</a><a href="#journey">Journey</a><a href="#web">Websites</a><a href="#tools">Tools</a><a href="#book">Book</a><a href="#ask">Ask Anil</a><a href="#connect">Connect</a>
@@ -156,6 +231,7 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 </header>
 
 <main>
+<div class="marq" aria-hidden="true"><div><span>Financial Inclusion</span><span>MSME Finance</span><span>Credit Appraisal</span><span>Rural Banking</span><span>Digital Finance</span><span>Training &amp; Capacity Building</span><span>Website Development</span><span>SHG &amp; LokOS</span><span>Priority Sector Lending</span><span>Board Governance</span><span>Financial Inclusion</span><span>MSME Finance</span><span>Credit Appraisal</span><span>Rural Banking</span><span>Digital Finance</span><span>Training &amp; Capacity Building</span><span>Website Development</span><span>SHG &amp; LokOS</span><span>Priority Sector Lending</span><span>Board Governance</span></div></div>
 <section><div class="wrap">
 <div class="stats">
 <div class="stat reveal"><b data-n="40" data-s="+">0</b><span>years in banking</span></div>
@@ -177,7 +253,7 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 <h2 class="reveal">The journey</h2>
 <p class="sub reveal">From a branch counter in 1979 to a national resource person today. Scroll and watch the line fill.</p>
 <div class="journey" id="jr">
-<svg preserveAspectRatio="none"><line class="jpath" x1="12" y1="0" x2="12" y2="100%"/><line class="jprog" id="jp" x1="12" y1="0" x2="12" y2="0"/></svg>
+<svg preserveAspectRatio="none"><defs><linearGradient id="jg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4b73f"/><stop offset="1" stop-color="#35d0c0"/></linearGradient></defs><line class="jpath" x1="12" y1="0" x2="12" y2="100%"/><line class="jprog" id="jp" x1="12" y1="0" x2="12" y2="0"/></svg>
 <div class="step reveal"><div class="yr">1976 &ndash; 1979</div><h3>B.Com., Panjab University, Chandigarh</h3><p>Later added the professional qualification CAIIB from the Indian Institute of Banking &amp; Finance.</p></div>
 <div class="step reveal"><div class="yr">1979 &ndash; 2012</div><h3>Branch, regional and corporate banking</h3><p>Central Bank of India, across India: branch banking, credit operations, agricultural finance, administration and rural development programmes.</p></div>
 <div class="step reveal"><div class="yr">approx. 2012 &ndash; 2018</div><h3>Priority Sector, MSME and credit operations</h3><p>Led priority sector and MSME lending for about six years, achieving 100% of mandatory RBI targets. Conducted audits and programme reviews of weaker-section schemes and financial inclusion directives.</p></div>
@@ -192,12 +268,12 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 <h2 class="reveal">Websites of every kind</h2>
 <p class="sub reveal">Besides banking, I develop all types of websites and web applications: fast, mobile-friendly, easy to maintain, and simple to host for free on GitHub Pages. Banking and MSME know-how goes into every build.</p>
 <div class="grid">
-<div class="card reveal"><h3>Business &amp; company sites</h3><p>Clear, professional sites for MSMEs, shops, firms and institutions.</p></div>
-<div class="card reveal"><h3>Personal &amp; professional portfolios</h3><p>Sites like this one, with your story, services and contact links.</p></div>
-<div class="card reveal"><h3>Calculators &amp; dashboards</h3><p>Loan, interest, ratio, CMA and report tools with charts and exports.</p></div>
-<div class="card reveal"><h3>Accounting &amp; record-keeping apps</h3><p>Offline-first apps for MSMEs, societies and self help groups.</p></div>
-<div class="card reveal"><h3>Learning &amp; quiz apps</h3><p>Educational sites in English, Hindi and Punjabi.</p></div>
-<div class="card reveal"><h3>Custom web apps</h3><p>Tell me the need and I will build it. Message me on WhatsApp.</p></div>
+<div class="card reveal"><span class="ic">&#127970;</span><h3>Business &amp; company sites</h3><p>Clear, professional sites for MSMEs, shops, firms and institutions.</p></div>
+<div class="card reveal"><span class="ic">&#127760;</span><h3>Personal &amp; professional portfolios</h3><p>Sites like this one, with your story, services and contact links.</p></div>
+<div class="card reveal"><span class="ic">&#128202;</span><h3>Calculators &amp; dashboards</h3><p>Loan, interest, ratio, CMA and report tools with charts and exports.</p></div>
+<div class="card reveal"><span class="ic">&#129534;</span><h3>Accounting &amp; record-keeping apps</h3><p>Offline-first apps for MSMEs, societies and self help groups.</p></div>
+<div class="card reveal"><span class="ic">&#127891;</span><h3>Learning &amp; quiz apps</h3><p>Educational sites in English, Hindi and Punjabi.</p></div>
+<div class="card reveal"><span class="ic">&#9881;&#65039;</span><h3>Custom web apps</h3><p>Tell me the need and I will build it. Message me on WhatsApp.</p></div>
 </div>
 </div></section>
 
@@ -205,13 +281,13 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 <h2 class="reveal">Tools I have built</h2>
 <p class="sub reveal">Practical, offline-ready applications for MSMEs, bankers and self help groups.</p>
 <div class="grid">
-<a class="card reveal" href="https://anilrajhor-dot.github.io/MSME-khata/ME%20Trading%20Khata.html" target="_blank" rel="noopener"><h3>MSME Khata: Trading</h3><p>Simple accounting for trading businesses.</p><span class="go">Open &rarr;</span></a>
-<a class="card reveal" href="https://anilrajhor-dot.github.io/MSME-khata/ME%20Mfg%20Khata.html" target="_blank" rel="noopener"><h3>MSME Khata: Manufacturing</h3><p>Accounts and costing for manufacturing units.</p><span class="go">Open &rarr;</span></a>
-<a class="card reveal" href="https://anilrajhor-dot.github.io/MSME-khata/ME%20Service%20Khata.html" target="_blank" rel="noopener"><h3>MSME Khata: Service</h3><p>Record keeping for service businesses.</p><span class="go">Open &rarr;</span></a>
-<div class="card soon reveal"><h3>MSME Books &amp; Bank Pack</h3><p>Accounting and bank-ready financial records for MSMEs.</p><span class="go">Link coming soon</span></div>
-<div class="card soon reveal"><h3>Banker's Appraisal Note Suite</h3><p>Credit appraisal note preparation for bank officers.</p><span class="go">Link coming soon</span></div>
-<div class="card soon reveal"><h3>MSME Saarthi</h3><p>Project report generator with automated financial projections.</p><span class="go">Link coming soon</span></div>
-<div class="card soon reveal"><h3>SHG SmartSakhi</h3><p>Digital SHG record keeping and accounting suite, LokOS-ready.</p><span class="go">Link coming soon</span></div>
+<a class="card reveal" href="https://anilrajhor-dot.github.io/MSME-khata/ME%20Trading%20Khata.html" target="_blank" rel="noopener"><span class="ic">&#128210;</span><h3>MSME Khata: Trading</h3><p>Simple accounting for trading businesses.</p><span class="go">Open &rarr;</span></a>
+<a class="card reveal" href="https://anilrajhor-dot.github.io/MSME-khata/ME%20Mfg%20Khata.html" target="_blank" rel="noopener"><span class="ic">&#127981;</span><h3>MSME Khata: Manufacturing</h3><p>Accounts and costing for manufacturing units.</p><span class="go">Open &rarr;</span></a>
+<a class="card reveal" href="https://anilrajhor-dot.github.io/MSME-khata/ME%20Service%20Khata.html" target="_blank" rel="noopener"><span class="ic">&#128736;&#65039;</span><h3>MSME Khata: Service</h3><p>Record keeping for service businesses.</p><span class="go">Open &rarr;</span></a>
+<div class="card soon reveal"><span class="ic">&#128218;</span><h3>MSME Books &amp; Bank Pack</h3><p>Accounting and bank-ready financial records for MSMEs.</p><span class="go">Link coming soon</span></div>
+<div class="card soon reveal"><span class="ic">&#128221;</span><h3>Banker's Appraisal Note Suite</h3><p>Credit appraisal note preparation for bank officers.</p><span class="go">Link coming soon</span></div>
+<div class="card soon reveal"><span class="ic">&#128196;</span><h3>MSME Saarthi</h3><p>Project report generator with automated financial projections.</p><span class="go">Link coming soon</span></div>
+<div class="card soon reveal"><span class="ic">&#129309;</span><h3>SHG SmartSakhi</h3><p>Digital SHG record keeping and accounting suite, LokOS-ready.</p><span class="go">Link coming soon</span></div>
 </div>
 </div></section>
 
@@ -253,7 +329,7 @@ footer{padding:30px 20px 110px;text-align:center;color:var(--mute);font-family:s
 </div></section>
 </main>
 
-<footer>v1.5 &middot; &copy; <span id="yr"></span> Anil Sharma &middot; B.Com., CAIIB &middot; Former General Manager, Central Bank of India</footer>
+<footer>v2.0 &middot; &copy; <span id="yr"></span> Anil Sharma &middot; B.Com., CAIIB &middot; Former General Manager, Central Bank of India</footer>
 
 <div class="dock"><a class="w" id="dkW" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">&#128172;</a><a class="c" data-tel href="#" aria-label="Call">&#128222;</a><a class="m" href="mailto:anilrajhor@gmail.com" aria-label="Email">&#9993;</a><a class="c" style="background:var(--teal)" href="#ask" aria-label="Ask Anil">?</a></div>
 <button class="fstop" id="fstop">&#9632; Stop voice</button>
@@ -410,6 +486,22 @@ if(dip){dip.prompt();dip.userChoice.finally(function(){dip=null});return}
 if(isiOS){alert("To add to Home Screen on iPhone/iPad:\n1. Open this page in Safari\n2. Tap the Share button\n3. Choose Add to Home Screen")}
 else{alert("To add to Home Screen:\nOpen your browser menu (the three dots) and choose Add to Home screen or Install app.")}}
 ["installBtn","installBtn2"].forEach(function(i){var e=document.getElementById(i);if(e){if(standalone)e.style.display="none";e.onclick=install}});
+
+
+/* v2 effects */
+(function(){var fine=matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+var pr=document.getElementById("prog"),gl=document.getElementById("glow");
+function sp(){var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform="scaleX("+(h>0?scrollY/h:0)+")"}
+addEventListener("scroll",sp,{passive:true});sp();
+if(fine){addEventListener("mousemove",function(e){gl.style.opacity=1;gl.style.left=e.clientX+"px";gl.style.top=e.clientY+"px"})}
+document.querySelectorAll(".card,.stat,.step").forEach(function(c){
+c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");
+if(fine&&c.classList.contains("card")){var rx=((y/r.height)-.5)*-7,ry=((x/r.width)-.5)*9;c.style.transform="perspective(700px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-4px)"}});
+c.addEventListener("pointerleave",function(){c.style.transform=""})});
+var links=[].slice.call(document.querySelectorAll("nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);links.forEach(function(a,k){a.classList.toggle("act",k===i)})}})},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(function(s){if(s)so.observe(s)});
+})();
 
 /* connect actions */
 document.getElementById("vcf").onclick=function(){
