@@ -7,6 +7,9 @@
 <meta name="description" content="Anil Sharma, Former General Manager, Central Bank of India. National Resource Person (NIRD&amp;PR). Financial inclusion, MSME credit, digital finance, training, consultancy and website development.">
 <meta property="og:title" content="Anil Sharma | Former General Manager, Central Bank of India">
 <meta property="og:description" content="40+ years in banking. Consultant, trainer and builder of practical MSME and SHG tools and websites.">
+<meta property="og:type" content="profile"><meta property="og:url" content="https://anilrajhor-dot.github.io/"><meta property="og:image" content="https://anilrajhor-dot.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://anilrajhor-dot.github.io/og.png"><link rel="canonical" href="https://anilrajhor-dot.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Anil Sharma","honorificSuffix":"B.Com., CAIIB","jobTitle":"Former General Manager, Central Bank of India","description":"National Resource Person (NIRD&PR) for financial inclusion and digital finance under DAY-NRLM. Over 40 years in banking.","url":"https://anilrajhor-dot.github.io/","image":"https://anilrajhor-dot.github.io/og.png","sameAs":["https://www.linkedin.com/in/anil-sharma-rajhor1962"],"address":{"@type":"PostalAddress","addressLocality":"Gurugram","addressRegion":"Haryana","addressCountry":"IN"}}</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}.js h1 .ch{opacity:1!important;transform:none!important}#pre{display:none!important}</style></noscript>
 <meta name="theme-color" content="#05060c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -235,6 +238,7 @@ input[type=range]{width:100%;accent-color:var(--a2);height:6px}
 .askrow input:focus{outline:2px solid var(--a2)}
 .sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .sug button{font-size:12.5px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-family:inherit;transition:.2s}
+.sug button.on{background:var(--grad);color:#06101c;border-color:transparent;font-weight:700}
 .sug button:hover{color:var(--ink);border-color:var(--a2);background:var(--card2)}
 /* connect */
 .cta{position:relative;text-align:center;padding:68px 24px 44px;border-radius:36px;background:conic-gradient(from var(--ang),#7c5cff,#00e5c7,#ffb547,#ff4d8d,#7c5cff);animation:ang 9s linear infinite;padding:2px}
@@ -466,6 +470,16 @@ section{padding:78px 0}
 </div>
 </div></section>
 
+<section id="book-call"><div class="wrap">
+<div class="kick reveal">Work with me</div>
+<h2 class="reveal">Tell me <span class="serif grad">what you need</span></h2>
+<p class="sub reveal">Choose a topic and a preferred time. It opens WhatsApp with your message ready to send. Nothing is sent until you press Send.</p>
+<div class="ask glass reveal">
+<div class="fld"><label>I need help with</label><div class="sug" id="bkTopic" style="margin-top:0"><button class="on" data-v="MSME loan or credit appraisal">MSME loan / appraisal</button><button data-v="SHG or financial inclusion training">SHG / financial inclusion training</button><button data-v="Digital finance or LokOS support">Digital finance</button><button data-v="A website or web app">Website / web app</button><button data-v="Board or governance advice">Board / governance</button><button data-v="Something else">Something else</button></div></div>
+<div class="fld" style="margin-top:16px"><label>Preferred time</label><div class="sug" id="bkTime" style="margin-top:0"><button class="on" data-v="Morning">Morning</button><button data-v="Afternoon">Afternoon</button><button data-v="Evening">Evening</button><button data-v="Any time">Any time</button></div></div>
+<div class="askrow" style="margin-top:6px"><input id="bkName" placeholder="Your name (optional)" autocomplete="name"><a class="btn wa" id="bkGo" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+</div></div></section>
+
 <section id="connect"><div class="wrap">
 <div class="cta reveal"><div class="in">
 <div class="kick" style="justify-content:center">Contact</div>
@@ -507,7 +521,7 @@ function dlCV(){try{var s=atob(CVB64),n=s.length,u=new Uint8Array(n);for(var i=0
 function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2400)}
 
 /* typed role */
-var roles=["Banker for four decades.","Trainer of Bank Sakhis and Vitta Sakhis.","Builder of tools for MSMEs and SHGs.","Author of My Business, My Future."],ri=0,ci=0,del=false,T=document.getElementById("typed");
+var roles=["Banker for four decades.","Builder of tools for MSMEs and SHGs.","Author of My Business, My Future.","Trainer in financial inclusion and digital finance."],ri=0,ci=0,del=false,T=document.getElementById("typed");
 function tick(){var w=roles[ri];T.textContent=w.slice(0,ci);
 if(!del&&ci<w.length){ci++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1400)}
 else if(ci>0){ci--;setTimeout(tick,25)}else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,300)}}
@@ -742,6 +756,13 @@ st.addEventListener("pointerleave",function(){po.style.transform=""})}
 if(fine&&!rm){document.querySelectorAll(".hero .btn,.cta .btn").forEach(function(b){b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.setProperty("--tx",((e.clientX-r.left-r.width/2)*.18)+"px");b.style.setProperty("--ty",((e.clientY-r.top-r.height/2)*.28)+"px")});
 b.addEventListener("pointerleave",function(){b.style.setProperty("--tx","0px");b.style.setProperty("--ty","0px")})})}
 })();
+
+/* booking card */
+(function(){var T="MSME loan or credit appraisal",M="Morning";function pick(id,set){var b=document.getElementById(id);b.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;[].forEach.call(b.children,function(c){c.classList.remove("on")});x.classList.add("on");set(x.getAttribute("data-v"));upd()})}
+pick("bkTopic",function(v){T=v});pick("bkTime",function(v){M=v});
+function upd(){var n=document.getElementById("bkName").value.trim();var m="Hello Anil Sir, "+(n?"I am "+n+". ":"")+"I would like to discuss: "+T+". Preferred time: "+M+". (Sent from your website)";
+document.getElementById("bkGo").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m)}
+document.getElementById("bkName").addEventListener("input",upd);upd()})();
 /* connect actions */
 document.getElementById("vcf").onclick=function(){
 var v="BEGIN:VCARD\nVERSION:3.0\nFN:Anil Sharma\nN:Sharma;Anil;;;\nTITLE:Former General Manager, Central Bank of India; National Resource Person, NIRD&PR\nTEL;TYPE=CELL:+"+PHONE+"\nEMAIL:"+MAIL+"\nADR;TYPE=WORK:;;;Gurugram;Haryana;;India\nURL:"+location.href.split("#")[0]+"\nEND:VCARD";
